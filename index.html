@@ -3,17 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
   <title>Pearl Street Boba</title>
   <style>
     :root {
-      --ink: #2d2026;
-      --muted: #75646a;
-      --cream: #fffaf7;
+      --ink: #30242a;
+      --muted: #6f5c64;
+      --cream: #fff8f3;
       --surface: #ffffff;
-      --peach: #fff0e8;
-      --sage: #e7f3ea;
-      --green: #2f6f3e;
-      --line: #eadbd5;
+      --peach: #f3b6c2;
+      --sage: #eaf6ec;
+      --green: #6faf7a;
+      --accent: #c98245;
+      --line: #ead8d2;
       --shadow: 0 18px 45px rgba(89, 57, 63, 0.12);
     }
 
@@ -28,7 +32,7 @@
     body {
       margin: 0;
       padding: 1rem;
-      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-family: "Nunito Sans", "Segoe UI", sans-serif;
       font-size: 1rem;
       line-height: 1.5;
       color: var(--ink);
@@ -52,10 +56,19 @@
     }
 
     .site-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
       color: var(--ink);
       font-size: 1.15rem;
       font-weight: bold;
       text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 2.35rem;
+      height: 2.35rem;
+      flex: 0 0 auto;
     }
 
     .site-nav {
@@ -83,6 +96,13 @@
       letter-spacing: -0.045em;
     }
 
+    h1,
+    h2,
+    h3,
+    .site-brand {
+      font-family: "Baloo 2", "Trebuchet MS", sans-serif;
+    }
+
     .hero {
       margin: 0 0 1.5rem;
       padding: clamp(2rem, 6vw, 4.5rem);
@@ -94,11 +114,23 @@
       grid-template-columns: minmax(0, 1fr) minmax(220px, 360px);
       gap: clamp(1.5rem, 5vw, 4rem);
       align-items: center;
+      animation: hero-enter 500ms ease-out both;
+    }
+
+    @keyframes hero-enter {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .eyebrow {
       margin: 0 0 0.75rem;
-      color: var(--green);
+      color: var(--accent);
       font-size: 0.78rem;
       font-weight: bold;
       letter-spacing: 0.16em;
@@ -107,6 +139,8 @@
 
     .hero h1 {
       max-width: 36rem;
+      color: var(--ink);
+      text-wrap: balance;
     }
 
     .hero p {
@@ -116,20 +150,28 @@
       margin-bottom: 1rem;
     }
 
+    .hero p:not(.eyebrow) {
+      margin-top: 1rem;
+      margin-bottom: 1.5rem;
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+    }
+
     .hero a {
       display: inline-block;
-      padding: 0.75rem 1.15rem;
+      padding: 0.85rem 1.3rem;
       color: #fff;
       background: var(--green);
       border-radius: 999px;
       box-shadow: 0 8px 18px rgba(47, 111, 62, 0.18);
+      font-size: 1rem;
+      font-weight: 700;
       text-decoration: none;
       transition: transform 160ms ease, background 160ms ease;
     }
 
     .hero a:hover,
     .hero a:focus-visible {
-      transform: translateY(-2px);
+      transform: translateY(-2px) scale(1.02);
       background: #255a31;
     }
 
@@ -168,18 +210,26 @@
     }
 
     .owner-line {
-      margin: 0 0 1.5rem;
+      margin: 0 0 2rem;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
     }
 
     .menu-section {
       margin-bottom: 2.5rem;
+      padding-top: 0.5rem;
     }
 
     .section-intro {
-      color: var(--muted);
-      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
     }
 
     .drink-gallery {
@@ -285,6 +335,7 @@
 
     .info-card h2 {
       margin-top: 0;
+      color: var(--muted);
       font-size: 1.15rem;
     }
 
@@ -345,6 +396,11 @@
       letter-spacing: 0.01em;
     }
 
+    .menu-section > h2 {
+      margin-bottom: 0.25rem;
+      font-size: clamp(1.9rem, 4vw, 2.35rem);
+    }
+
     p {
       margin: 0 0 0.65rem;
       max-width: 36rem;
@@ -363,12 +419,36 @@
       color: #fff;
       background: var(--green);
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .hero,
+      .hero a,
+      .drink-card {
+        animation: none;
+        transition: none;
+      }
+    }
   </style>
 </head>
 <body>
   <main id="top">
     <header class="site-header">
-      <a class="site-brand" href="#top">Pearl Street Boba</a>
+      <a class="site-brand" href="#top" aria-label="Pearl Street Boba home">
+        <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="Boba cup logo" xmlns="http://www.w3.org/2000/svg">
+          <path d="M25 7c3-4 6-5 9-5" fill="none" stroke="var(--accent)" stroke-linecap="round" stroke-width="3" />
+          <path d="M16 12h20l-2.2 27H18.2L16 12Z" fill="var(--peach)" stroke="var(--ink)" stroke-linejoin="round" stroke-width="2" />
+          <path d="M14 12h24l-2-5H16l-2 5Z" fill="var(--green)" stroke="var(--ink)" stroke-linejoin="round" stroke-width="2" />
+          <path d="M21 18h10" stroke="#fff8f3" stroke-linecap="round" stroke-width="2" />
+          <circle cx="22" cy="33" r="2" fill="var(--accent)" />
+          <circle cx="28" cy="35" r="2" fill="var(--accent)" />
+          <circle cx="33" cy="32" r="2" fill="var(--accent)" />
+        </svg>
+        <span>Pearl Street Boba</span>
+      </a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#menu">Menu</a>
